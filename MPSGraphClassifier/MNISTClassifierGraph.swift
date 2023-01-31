@@ -209,7 +209,7 @@ class MNISTClassifierGraph: NSObject {
     let doubleBufferingSemaphore = DispatchSemaphore(value: 2)
 
     // Encode training batch to command buffer using double buffering
-    func encodeTrainingBatch(commandBuffer: MTLCommandBuffer,
+    func encodeTrainingBatch(commandBuffer: MPSCommandBuffer,
                              sourceTensorData: MPSGraphTensorData,
                              labelsTensorData: MPSGraphTensorData,
                              completion: ((Float) -> Void)?) -> MPSGraphTensorData {
@@ -237,7 +237,7 @@ class MNISTClassifierGraph: NSObject {
         let feed = [sourcePlaceholderTensor: sourceTensorData,
                     labelsPlaceholderTensor: labelsTensorData]
         
-        let fetch = graph.encode(to: MPSCommandBuffer(commandBuffer: commandBuffer),
+        let fetch = graph.encode(to: commandBuffer,
                                  feeds: feed,
                                  targetTensors: targetTrainingTensors,
                                  targetOperations: targetTrainingOps,
@@ -247,7 +247,7 @@ class MNISTClassifierGraph: NSObject {
     }
 
     // Encode inference batch to command buffer using double buffering
-    func encodeInferenceBatch(commandBuffer: MTLCommandBuffer,
+    func encodeInferenceBatch(commandBuffer: MPSCommandBuffer,
                               sourceTensorData: MPSGraphTensorData,
                               labelsTensorData: MPSGraphTensorData) -> MPSGraphTensorData {
         doubleBufferingSemaphore.wait()
@@ -286,12 +286,12 @@ class MNISTClassifierGraph: NSObject {
             self.doubleBufferingSemaphore.signal()
         }
         
-        let fetch = graph.encode(to: MPSCommandBuffer(commandBuffer: commandBuffer),
-                                  feeds: [sourcePlaceholderTensor: sourceTensorData,
-                                          labelsPlaceholderTensor: labelsTensorData],
-                                  targetTensors: targetInferenceTensors,
-                                  targetOperations: targetInferenceOps,
-                                  executionDescriptor: executionDesc)
+        let fetch = graph.encode(to: commandBuffer,
+                                 feeds: [sourcePlaceholderTensor: sourceTensorData,
+                                         labelsPlaceholderTensor: labelsTensorData],
+                                 targetTensors: targetInferenceTensors,
+                                 targetOperations: targetInferenceOps,
+                                 executionDescriptor: executionDesc)
         
         return fetch[targetInferenceTensors[0]]!
     }

@@ -247,7 +247,7 @@ class ViewController: UIViewController, CanvasDelegate {
     
     // Run a training iteration batch
     func runTrainingIterationBatch() -> MTLCommandBuffer {
-        let commandBuffer = gCommandQueue.makeCommandBuffer()!
+        let commandBuffer = MPSCommandBuffer(commandBuffer: gCommandQueue.makeCommandBuffer()!)
         
         var yLabels: MPSNDArray? = nil
         let xInput = dataset.getRandomTrainingBatch(device: gDevice, batchSize: batchSize, labels: &yLabels)
@@ -297,7 +297,7 @@ class ViewController: UIViewController, CanvasDelegate {
         
         // encoding each image
         for currImageIdx in stride(from: 0, to: dataset.totalNumberOfTestImages, by: Int(batchSize)) {
-            let commandBuffer = gCommandQueue.makeCommandBuffer()!
+            let commandBuffer = MPSCommandBuffer(commandBuffer: gCommandQueue.makeCommandBuffer()!)
             
             xInput = dataset.getTrainingBatchWithDevice(device: gDevice,
                                                         batchIndex: Int(currImageIdx) / Int(batchSize),
