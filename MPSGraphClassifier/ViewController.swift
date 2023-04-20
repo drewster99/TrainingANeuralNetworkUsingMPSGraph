@@ -1,5 +1,5 @@
 /*
-See LICENSE folder for this sample’s licensing information.
+See the LICENSE.txt file for this sample’s licensing information.
 
 Abstract:
 Main view controller
@@ -102,7 +102,7 @@ class ViewController: UIViewController, CanvasDelegate {
         let segmentedControl = UISegmentedControl(items: [DemoMode.trainMode.rawValue, DemoMode.inferenceMode.rawValue])
 
         segmentedControl.selectedSegmentIndex = 0
-        segmentedControl.addTarget(self, action: #selector(modeSegmentedControlChangeHandler), for: .valueChanged)
+        segmentedControl.addTarget(nil, action: #selector(modeSegmentedControlChangeHandler), for: .valueChanged)
         
         return UIBarButtonItem(customView: segmentedControl)
     }()

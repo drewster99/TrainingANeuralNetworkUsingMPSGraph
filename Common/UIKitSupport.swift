@@ -1,5 +1,5 @@
 /*
-See LICENSE folder for this sample’s licensing information.
+See the LICENSE.txt file for this sample’s licensing information.
 
 Abstract:
 Class containing methods for UIKit resources
@@ -28,7 +28,7 @@ extension UIToolbar {
 
 }
 
-protocol CanvasDelegate: class {
+protocol CanvasDelegate: AnyObject {
     func canvasUpdated()
 }
 
