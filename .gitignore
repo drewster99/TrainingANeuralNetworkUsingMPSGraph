@@ -5,6 +5,11 @@
 # Finder
 .DS_Store
 
+# MNIST dataset files (downloaded at runtime)
+*-ubyte
+*-ubyte.gz
+*-ubyte.data
+
 # Xcode - User files
 xcuserdata/
 

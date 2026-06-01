@@ -13,7 +13,7 @@ You'll also see how to validate the network using a test dataset.
 
 You can use any dataset of your choice to train this model.  The following dataset works well for this purpose:
 
-[MNIST Dataset](http://yann.lecun.com/exdb/mnist/)
+[MNIST Dataset](https://ossci-datasets.s3.amazonaws.com/mnist/)
 
 Please note that Apple does not own the copyright to this dataset nor makes any representations about the applicable terms of use for this dataset.
 
